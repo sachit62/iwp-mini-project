@@ -1,129 +1,206 @@
+/* RESET */
 * {
   box-sizing: border-box;
-}
-
-body {
   margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f4f6f8;
-  color: #222;
+  padding: 0;
 }
 
+/* BODY */
+body {
+  font-family: "Inter", "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  color: #e5e7eb;
+  min-height: 100vh;
+}
+
+/* CONTAINER */
 .container {
-  max-width: 920px;
-  margin: 32px auto;
+  max-width: 1000px;
+  margin: 40px auto;
   padding: 0 16px;
 }
 
+/* CARD (GLASS EFFECT) */
 .card {
-  background: #fff;
-  border-radius: 10px;
-  padding: 20px;
-  margin-bottom: 18px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+}
+
+/* HEADER */
 .header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
-h1,
-h2 {
-  margin-top: 0;
+h1, h2 {
+  font-weight: 600;
+  letter-spacing: 0.5px;
 }
 
+/* LABEL */
 label {
   display: block;
-  margin: 10px 0 6px;
-  font-weight: 600;
+  margin: 12px 0 6px;
+  font-weight: 500;
+  color: #cbd5f5;
 }
 
+/* INPUTS */
 input,
 textarea,
-button {
+select {
   width: 100%;
-  padding: 10px;
-  border-radius: 8px;
-  border: 1px solid #c7ced6;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #334155;
+  background: rgba(15, 23, 42, 0.7);
+  color: #e5e7eb;
   font-size: 14px;
+  outline: none;
+  transition: all 0.2s ease;
 }
 
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.3);
+}
+
+/* BUTTON */
 button {
   border: none;
-  background: #2563eb;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
   color: #fff;
   font-weight: 600;
   cursor: pointer;
+  transition: all 0.25s ease;
 }
 
 button:hover {
-  background: #1e4fbf;
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, #4f46e5, #4338ca);
+  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.4);
 }
 
+/* SECONDARY BUTTON */
 .secondary-btn {
-  background: #6b7280;
+  background: #334155;
 }
 
 .secondary-btn:hover {
-  background: #515864;
+  background: #475569;
 }
 
+/* FORM ACTIONS */
 .form-actions {
   display: flex;
   gap: 10px;
-  margin-top: 14px;
+  margin-top: 16px;
 }
 
-.form-actions button {
-  width: auto;
-}
-
+/* MESSAGE */
 .message {
-  min-height: 22px;
   margin-top: 10px;
-  color: #b42318;
+  color: #f87171;
 }
 
-.hint {
-  color: #475467;
-}
-
-.hidden {
-  display: none;
-}
-
+/* PRODUCT LIST */
 .product-list {
   display: grid;
-  gap: 12px;
+  gap: 14px;
 }
 
+/* PRODUCT ITEM */
 .product-item {
-  border: 1px solid #d5d9df;
-  border-radius: 8px;
-  padding: 12px;
+  border-radius: 12px;
+  padding: 14px;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid #334155;
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
   gap: 16px;
+  transition: 0.25s;
+}
+
+.product-item:hover {
+  border-color: #6366f1;
+  transform: scale(1.01);
 }
 
 .product-item h3 {
-  margin: 0 0 8px;
+  margin-bottom: 6px;
+  color: #e0e7ff;
 }
 
 .product-item p {
-  margin: 4px 0;
+  color: #94a3b8;
 }
 
+/* ACTION BUTTONS */
 .product-actions {
   display: flex;
   gap: 8px;
 }
 
 .product-actions button {
-  width: auto;
-  padding: 8px 12px;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+/* STATS BAR */
+.stats-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.stat-label {
+  color: #94a3b8;
+}
+
+/* TOOLBAR */
+.toolbar-sort {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* BADGES */
+.badge {
+  margin-left: 8px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.badge-low {
+  background: #facc15;
+  color: #422006;
+}
+
+.badge-out {
+  background: #ef4444;
+  color: #fff;
+}
+
+/* HIDDEN */
+.hidden {
+  display: none;
 }

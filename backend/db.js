@@ -49,9 +49,16 @@ async function initializeDatabase() {
       name TEXT NOT NULL,
       price REAL NOT NULL,
       category TEXT NOT NULL DEFAULT 'Clothes',
-      description TEXT
+      description TEXT,
+      stock INTEGER NOT NULL DEFAULT 0
     )
   `);
+
+  const columns = await all("PRAGMA table_info(products)");
+  const hasStock = columns.some((col) => col.name === "stock");
+  if (!hasStock) {
+    await run("ALTER TABLE products ADD COLUMN stock INTEGER NOT NULL DEFAULT 0");
+  }
 }
 
 module.exports = {

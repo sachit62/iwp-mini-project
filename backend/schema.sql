@@ -3,5 +3,6 @@ CREATE TABLE IF NOT EXISTS products (
   name TEXT NOT NULL,
   price REAL NOT NULL,
   category TEXT NOT NULL DEFAULT 'Clothes',
-  description TEXT
+  description TEXT,
+  stock INTEGER NOT NULL DEFAULT 0
 );

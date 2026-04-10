@@ -42,26 +42,64 @@ app.post("/api/login", (req, res) => {
   });
 });
 
+const SORT_COLUMNS = {
+  id: "id",
+  name: "name",
+  price: "price",
+  stock: "stock",
+};
+
 app.get("/api/products", requireAuth, async (req, res) => {
   try {
-    const products = await all("SELECT * FROM products ORDER BY id DESC");
+    const q = typeof req.query.q === "string" ? req.query.q.trim() : "";
+    const sortKey = SORT_COLUMNS[req.query.sort] || "id";
+    const order = req.query.order === "asc" ? "ASC" : "DESC";
+
+    let sql = "SELECT * FROM products";
+    const params = [];
+
+    if (q) {
+      sql += " WHERE name LIKE ? ESCAPE '\\'";
+      const escaped = q.replace(/\\/g, "\\\\").replace(/%/g, "\\%").replace(/_/g, "\\_");
+      params.push(`%${escaped}%`);
+    }
+
+    sql += ` ORDER BY ${sortKey} ${order}`;
+
+    const products = await all(sql, params);
     res.json(products);
   } catch (error) {
     res.status(500).json({ message: "Failed to fetch products" });
   }
 });
 
+function parseStock(value) {
+  if (value === undefined || value === null || value === "") {
+    return 0;
+  }
+  const n = Number(value);
+  if (!Number.isInteger(n) || n < 0) {
+    return null;
+  }
+  return n;
+}
+
 app.post("/api/products", requireAuth, async (req, res) => {
-  const { name, price, description } = req.body;
+  const { name, price, description, stock } = req.body;
 
   if (!name || price === undefined || Number.isNaN(Number(price))) {
     return res.status(400).json({ message: "Name and valid price are required" });
   }
 
+  const stockValue = parseStock(stock);
+  if (stockValue === null) {
+    return res.status(400).json({ message: "Stock must be a non-negative whole number" });
+  }
+
   try {
     const result = await run(
-      "INSERT INTO products (name, price, category, description) VALUES (?, ?, 'Clothes', ?)",
-      [name.trim(), Number(price), description || ""]
+      "INSERT INTO products (name, price, category, description, stock) VALUES (?, ?, 'Clothes', ?, ?)",
+      [name.trim(), Number(price), description || "", stockValue]
     );
 
     const createdProduct = await get("SELECT * FROM products WHERE id = ?", [result.id]);
@@ -73,10 +111,15 @@ app.post("/api/products", requireAuth, async (req, res) => {
 
 app.put("/api/products/:id", requireAuth, async (req, res) => {
   const { id } = req.params;
-  const { name, price, description } = req.body;
+  const { name, price, description, stock } = req.body;
 
   if (!name || price === undefined || Number.isNaN(Number(price))) {
     return res.status(400).json({ message: "Name and valid price are required" });
+  }
+
+  const stockValue = parseStock(stock);
+  if (stockValue === null) {
+    return res.status(400).json({ message: "Stock must be a non-negative whole number" });
   }
 
   try {
@@ -86,8 +129,8 @@ app.put("/api/products/:id", requireAuth, async (req, res) => {
     }
 
     await run(
-      "UPDATE products SET name = ?, price = ?, description = ?, category = 'Clothes' WHERE id = ?",
-      [name.trim(), Number(price), description || "", id]
+      "UPDATE products SET name = ?, price = ?, description = ?, category = 'Clothes', stock = ? WHERE id = ?",
+      [name.trim(), Number(price), description || "", stockValue, id]
     );
 
     const updatedProduct = await get("SELECT * FROM products WHERE id = ?", [id]);

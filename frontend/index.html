@@ -30,6 +30,33 @@
           <button id="logout-btn" class="secondary-btn">Logout</button>
         </div>
 
+        <div class="stats-bar card" id="stats-bar" aria-live="polite">
+          <div class="stat"><span class="stat-label">Products</span> <strong id="stat-count">0</strong></div>
+          <div class="stat"><span class="stat-label">Units in stock</span> <strong id="stat-units">0</strong></div>
+          <div class="stat"><span class="stat-label">Inventory value</span> <strong id="stat-value">$0.00</strong></div>
+        </div>
+
+        <div class="card toolbar">
+          <div class="toolbar-row">
+            <label class="inline-label" for="filter-search">Search</label>
+            <input id="filter-search" type="search" placeholder="Filter by name…" autocomplete="off" />
+          </div>
+          <div class="toolbar-row toolbar-sort">
+            <label class="inline-label" for="filter-sort">Sort by</label>
+            <select id="filter-sort">
+              <option value="id">Recently added</option>
+              <option value="name">Name</option>
+              <option value="price">Price</option>
+              <option value="stock">Stock</option>
+            </select>
+            <label class="inline-label sr-only" for="filter-order">Order</label>
+            <select id="filter-order">
+              <option value="desc">Descending</option>
+              <option value="asc">Ascending</option>
+            </select>
+          </div>
+        </div>
+
         <div class="card">
           <h2 id="form-title">Add Product</h2>
           <form id="product-form">
@@ -40,6 +67,9 @@
 
             <label for="product-price">Price</label>
             <input id="product-price" type="number" step="0.01" min="0" required />
+
+            <label for="product-stock">Stock (units)</label>
+            <input id="product-stock" type="number" step="1" min="0" value="0" required />
 
             <label for="product-description">Description</label>
             <textarea id="product-description" rows="3"></textarea>
